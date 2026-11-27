@@ -52,7 +52,7 @@ public class Despacho {
         return servicio;
     }
 
-    public String getMedicamento() {
+    public String getCantidad() {
         return medicamento;
     }
 
