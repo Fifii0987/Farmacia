@@ -1,5 +1,5 @@
 package estructuras.cola;
-import estructuras.Nodo;
+import estructuras.lista.Nodo;
 
 public class ColaGenerica<T> {
     private Nodo<T> primero;
@@ -17,15 +17,30 @@ public class ColaGenerica<T> {
     }
     
     public void insertar(T elemento){
-        Nodo<T> nuevo = new Nodo<>();
+        Nodo<T> nuevo = new Nodo<>(elemento);//se pasa el elemento
         if(estaVacia()){
             primero = nuevo;
         }else{
-            ultimo.siguiente = nuevo;
+            ultimo.setSiguiente(nuevo);//usando el setter de Nodo
         }
         ultimo = nuevo;
+        tamanio++;
+    }
+
+    public T eliminar(){
+        if(estaVacia()){
+            throw new IllegalStateException("Error: No se puede eliminar, la cola está vacía.");
+        }
+        T datoEliminado = primero.getDato(); //guardo el elemento a eliminar
+        primero = primero.getSiguiente();    //el segundo elemento pasa a ser el nuevo primero
+        tamanio--;                           //resto 1 al contador
         
-
-
+        // Si la cola tenía un solo elemento, al eliminarlo 'primero' queda en null.
+        // También debemos dejar 'ultimo' en null para que no quede apuntando a basura.
+        if (estaVacia()) {
+            ultimo = null;
+        }
+    
+        return datoEliminado;
     }
 }

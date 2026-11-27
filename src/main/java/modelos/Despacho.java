@@ -1,6 +1,6 @@
 package modelos;
 
-import estructuras.Nodo;
+import estructuras.lista.Nodo;
 import estructuras.lista.*;
 
 import estructuras.lista.ListaGenerica;
