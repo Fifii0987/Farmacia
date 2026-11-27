@@ -1,8 +1,5 @@
 package modelos;
 
-import estructuras.lista.Nodo;
-import estructuras.lista.*;
-
 import estructuras.lista.ListaGenerica;
 
 public class Despacho {

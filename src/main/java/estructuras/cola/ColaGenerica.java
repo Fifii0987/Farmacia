@@ -27,7 +27,7 @@ public class ColaGenerica<T> {
         tamanio++;
     }
 
-    public T eliminar(){
+    public T eliminar(){//ya no es void porq necesitaremos retornar ese eliminado para guardarlo en historial
         if(estaVacia()){
             throw new IllegalStateException("Error: No se puede eliminar, la cola está vacía.");
         }
@@ -35,12 +35,23 @@ public class ColaGenerica<T> {
         primero = primero.getSiguiente();    //el segundo elemento pasa a ser el nuevo primero
         tamanio--;                           //resto 1 al contador
         
-        // Si la cola tenía un solo elemento, al eliminarlo 'primero' queda en null.
-        // También debemos dejar 'ultimo' en null para que no quede apuntando a basura.
+        //si la cola tenía un solo elemento, al eliminarlo 'primero' queda en null.
+        //también debemos dejar 'ultimo' en null para que no quede apuntando a basura.
         if (estaVacia()) {
             ultimo = null;
         }
     
         return datoEliminado;
+    }
+
+    public T verFrente(){
+        if (estaVacia()) {
+            throw new IllegalStateException("Error: La cola está vacía.");
+        }
+        return primero.getDato();
+    } 
+
+    public int tamanio() {
+        return tamanio;
     }
 }
