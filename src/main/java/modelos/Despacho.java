@@ -1,4 +1,5 @@
 package modelos;
+
 import estructuras.Nodo;
 import estructuras.lista.*;
 
@@ -31,14 +32,15 @@ public class Despacho {
 
     // ===== Movimientos =====
 
-     public void agregarMovimiento(Movimiento movimiento) {
+    public void agregarMovimiento(Movimiento movimiento) {
         if (movimiento == null) {
             throw new IllegalArgumentException("El movimiento no puede ser nulo");
         }
         if (confirmado) {
             throw new IllegalStateException("No se pueden agregar movimientos a un despacho confirmado");
         }
-       movimientos.insertarAlFinal(movimiento);
+        movimientos.insertarAlFinal(movimiento);
+    }
 
     // ===== Getters =====
 

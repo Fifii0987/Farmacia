@@ -1,7 +1,5 @@
 package estructuras.lista;
 
-import estructuras.Nodo;
-
 /*
 Los lotes (en ControladorFarmacia): ListaGenerica<Lote>. Es la más usada. La necesitan registrar lote, existencias, 
 stock bajo, retirar vencidos, los tres reportes de ordenamiento, y armar y anular despachos.
@@ -82,7 +80,7 @@ public class ListaGenerica<T> {// guarda lotes o despachos( despachos en un hist
             }
         } else {
             // medio o final: el anterior se salta al nodo eliminado
-            Nodo<T> anterior = obtenerNodo(indice - 1); //anterior al nodo de mi indice
+            Nodo<T> anterior = obtenerNodo(indice - 1); // anterior al nodo de mi indice
             Nodo<T> eliminado = anterior.getSiguiente();
             anterior.setSiguiente(eliminado.getSiguiente());
             if (eliminado == end) {
@@ -94,10 +92,14 @@ public class ListaGenerica<T> {// guarda lotes o despachos( despachos en un hist
     }
 
     // obtener
-    /*si por ejepmplo quiero obtener en controladorfarmacia la cantidad de medicamentos de un lote, primero llamamoa  obtener
-    para tener el objeto y despues lote.getcantidad()*/
-    public T obtener(int indice) {// devuelve el dato (T) de esa posición, no el nodo, devuevle objeto despahc o lote
-        return obtenerNodo(indice).getDato(); 
+    /*
+     * si por ejepmplo quiero obtener en controladorfarmacia la cantidad de
+     * medicamentos de un lote, primero llamamoa obtener
+     * para tener el objeto y despues lote.getcantidad()
+     */
+    public T obtener(int indice) {// devuelve el dato (T) de esa posición, no el nodo, devuevle objeto despahc o
+                                  // lote
+        return obtenerNodo(indice).getDato();
     }
 
     // remplazar
@@ -106,7 +108,8 @@ public class ListaGenerica<T> {// guarda lotes o despachos( despachos en un hist
     }
 
     // retornar copia(para los reportes generados)
-    public ListaGenerica<T> copiar() {// nodos nuevos, pero los mismos objetos (no copia los Lote) PARA LOS REPORTES ORDENADOS
+    public ListaGenerica<T> copiar() {// nodos nuevos, pero los mismos objetos (no copia los Lote) PARA LOS REPORTES
+                                      // ORDENADOS
         ListaGenerica<T> copia = new ListaGenerica<>();
         Nodo<T> actual = head;
         while (actual != null) {
