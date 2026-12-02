@@ -248,11 +248,6 @@ private boolean loteDisponible(Lote l, String medicamento, LocalDate hoy) {
     
 
  
-
-
-
-
-
     // fin de parte de David santiago  
 
     // inicio metodos juan chicangana(persona 3)
