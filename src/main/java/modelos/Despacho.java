@@ -49,7 +49,7 @@ public class Despacho {
         return servicio;
     }
 
-    public String getCantidad() {
+    public String getMedicamento() {
         return medicamento;
     }
 

@@ -13,21 +13,32 @@ public class Lote {
     private int cantidad;
     private LocalDate fechaVencimiento;
 
-    public Lote(String co, String me, int ca, LocalDate fV){
+    public Lote(String co, String me, int ca, LocalDate fV) {
         codigo = co;
         medicamento = me;
         cantidad = ca;
         fechaVencimiento = fV;
     }
 
-    public void descontarUnidades(int unidades){
-        if(unidades > 0 && unidades <= cantidad){
-                cantidad -= unidades;
+    public void descontarUnidades(int unidades) {
+        if (unidades > 0 && unidades <= cantidad) {
+            cantidad -= unidades;
         }
     }
-    public void devolverUnidades(int unidades){
-        if(unidades > 0){
+
+    public void devolverUnidades(int unidades) {
+        if (unidades > 0) {
             cantidad += unidades;
         }
+    }
+
+    @Override
+    public String toString() {
+        return "Lote{" +
+                "codigo='" + codigo + '\'' +
+                ", medicamento='" + medicamento + '\'' +
+                ", cantidad='" + cantidad + '\'' +
+                ", fecha de expiración=" + fechaVencimiento +
+                '}';
     }
 }

@@ -74,7 +74,7 @@ public class Ordenamiento {
         if(lista == null || lista.estaVacia()){
             throw new IllegalStateException("Error: No se puede ordenar una lista vacía.");
         }
-        if(lista.tamanio() >= 1){
+        if(lista.tamanio() <= 1){
             return;
         }
         //obtenemos una nueva lista ya ordenada
