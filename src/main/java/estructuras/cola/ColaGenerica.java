@@ -6,7 +6,7 @@ public class ColaGenerica<T> {
     private Nodo<T> ultimo;
     private int tamanio;
 
-    ColaGenerica(){
+    public ColaGenerica(){
         primero = null;
         ultimo = null;
         tamanio = 0;
