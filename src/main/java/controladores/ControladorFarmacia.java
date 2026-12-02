@@ -1,3 +1,4 @@
+
 package controladores;
 
 import estructuras.lista.ListaGenerica;
@@ -6,7 +7,10 @@ import modelos.Despacho;
 import estructuras.cola.ColaGenerica;
 import modelos.Lote;
 import modelos.Movimiento;
-import modelos.comparadores.ComparadorServicio;
+import modelos.comparadores.ComparadorServicio;  
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import modelos.comparadores.ComparadorFEFO;
 
 public class ControladorFarmacia {
     private ListaGenerica<Despacho> historial;
@@ -36,7 +40,220 @@ public class ControladorFarmacia {
         } else {
             this.siguienteConsecutivo = 1;// si es 0 o negativo, lo corrijo a 1
         }
+    }   
+
+
+    //inicio metodos David Santiago (PERSONA 2 )
+    
+   public static void generarReporteFEFO(ListaGenerica<Lote> lotes) {
+
+    if (lotes == null || lotes.tamanio() == 0) {
+        throw new IllegalStateException("No se puede generar el reporte porque no existen lotes registrados.");
     }
+
+    ListaGenerica<Lote> copia = lotes.copiar();
+    Ordenamiento.ordenar(copia, new ComparadorFEFO());
+
+    LocalDate hoy = LocalDate.now();
+
+    System.out.println("========================================");
+    System.out.println("   REPORTE FEFO - Primero en vencer, primero en salir");
+    System.out.println("   Fecha del reporte: " + hoy);
+    System.out.println("========================================");
+    System.out.println("Hay " + copia.tamanio() + " lote(s) registrado(s).");
+
+    // Primer lote de la lista (el que vence primero)
+    Lote primero = copia.obtener(0);
+    long diasPrimero = ChronoUnit.DAYS.between(hoy, primero.getFechaVencimiento());
+
+    System.out.println();
+    System.out.println("El lote que se vence primero es el " + primero.getCodigo()
+            + " de " + primero.getMedicamento() + ", " + describirVencimiento(diasPrimero)
+            + " (" + primero.getFechaVencimiento() + ").");
+    System.out.println("Quedan " + primero.getCantidad() + " unidades en ese lote.");
+    System.out.println();
+    System.out.println("Orden en que deben salir los lotes:");
+    System.out.println("----------------------------------------");
+
+    for (int i = 0; i < copia.tamanio(); i++) {
+        Lote l = copia.obtener(i);
+        long dias = ChronoUnit.DAYS.between(hoy, l.getFechaVencimiento());
+
+        System.out.println((i + 1) + ". Lote " + l.getCodigo() + " - " + l.getMedicamento());
+        System.out.println("   Unidades disponibles: " + l.getCantidad());
+        System.out.println("   Fecha de vencimiento: " + l.getFechaVencimiento()
+                + " (" + describirVencimiento(dias) + ")");
+
+        if (dias < 0) {
+            System.out.println("   ATENCION: este lote ya esta vencido, no debe despacharse.");
+        } else if (dias <= 30) {
+            System.out.println("   Aviso: vence pronto, conviene despacharlo cuanto antes.");
+        }
+        System.out.println();
+    }
+}     
+
+/*ESTO LO AÑADI PARA TENERM MAYOR DESCRICION CUANDO SE QUIERA REALIZAR EL REPORTE , SI GUSTAN LO CAMBIAN  */
+private static String describirVencimiento(long dias) {
+    if (dias < 0) {
+        long pasados = Math.abs(dias);
+        return pasados == 1 ? "vencio ayer" : "vencio hace " + pasados + " dias";
+    } else if (dias == 0) {
+        return "vence hoy";
+    } else if (dias == 1) {
+        return "vence manana";
+    } else if (dias < 30) {
+        return "vence en " + dias + " dias";
+    } else {
+        long meses = dias / 30;
+        return "vence en aproximadamente " + meses + (meses == 1 ? " mes" : " meses");
+    }
+}
+
+ public int ConsultarExistencias (String medicamento) {      
+    
+
+      if (lotes == null || lotes.tamanio() == 0) {
+        throw new IllegalStateException("Error , no existe ningun lote de medicamentos a consultar ");
+    }   
+
+     int totalUnidades = 0;
+    boolean encontrado = false; 
+     
+     for (int i = 0; i < lotes.tamanio(); i++) {
+        Lote loteActual = lotes.obtener(i);
+        if (loteActual.getMedicamento().equalsIgnoreCase(medicamento.trim())) {
+            encontrado = true;
+            totalUnidades += loteActual.getCantidad();
+            System.out.println("- Lote: " + loteActual.getCodigo()
+                    + " | Cantidad: " + loteActual.getCantidad()
+                    + " | Vence: " + loteActual.getFechaVencimiento());
+        }
+    }  
+    if (!encontrado) {
+        System.out.println("No se encontraron lotes para el medicamento: " + medicamento);
+    } else {
+        System.out.println("Total de unidades disponibles: " + totalUnidades);
+    }
+
+    return totalUnidades;
+}     
+
+/* Muchachos , si preguntan porque el "l.getMedicamento()", "l,getcodigo" ect .. es necesario porque la lista lotes guarda objeto
+s de tipo Lote mezclados (por ejemplo: unos lotes son de Acetaminofén, otros de Ibuprofeno, otros de Amoxicilina, etc.), 
+y ese método te permite leer de qué medicamento es cada lote*/
+
+public void consultarInventario() {
+    if (lotes == null || lotes.tamanio() == 0) {
+        System.out.println("El inventario está vacío. No hay lotes registrados.");
+        return;
+    }
+
+    int totalGeneral = 0;
+    System.out.println("========================================");
+    System.out.println("         INVENTARIO DE FARMACIA         ");
+    System.out.println("========================================");
+
+    for (int i = 0; i < lotes.tamanio(); i++) {
+        Lote l = lotes.obtener(i);
+        totalGeneral += l.getCantidad();
+        System.out.println((i + 1) + ". Código: " + l.getCodigo()
+                + " | Medicamento: " + l.getMedicamento()
+                + " | Unidades: " + l.getCantidad()
+                + " | Vencimiento: " + l.getFechaVencimiento());
+    }
+
+    System.out.println("----------------------------------------");
+    System.out.println("Total de lotes: " + lotes.tamanio() + " | Total unidades: " + totalGeneral);
+}
+      
+
+ public int contarDespachosPendientes() {
+    if (pendientes == null) {
+        return 0;
+    }
+    return pendientes.tamanio();
+} 
+
+
+
+public Despacho armarDespacho(String servicio, String medicamento, int cantidadSolicitada) {
+
+    // 1. Validaciones
+    if (servicio == null ) {
+        throw new IllegalArgumentException("El servicio solicitante es obligatorio.");
+    }
+    if (medicamento == null ) {
+        throw new IllegalArgumentException("El medicamento es obligatorio.");
+    }
+    if (cantidadSolicitada <= 0) {
+        throw new IllegalArgumentException("La cantidad solicitada debe ser mayor que cero.");
+    }
+    if (lotes == null ) {
+        throw new IllegalStateException("No hay lotes disponibles en el inventario.");
+    }
+
+    String servicioLimpio = servicio.trim();
+    String med = medicamento.trim();//trim() elimina los espacios en blanco al inicio y al final de un texto. Lo uso por dos razones:
+    LocalDate hoy = LocalDate.now();//LocalDate.now() devuelve la fecha actual del sistema (año, mes y día, sin hora). Lo guardo en la variable hoy
+
+    // 2. Copia ordenada bajo criterio FEFO (primero en vencer, primero en salir)
+    ListaGenerica<Lote> lotesOrdenados = lotes.copiar();
+    Ordenamiento.ordenar(lotesOrdenados, new ComparadorFEFO());
+
+    // 3. Verificar stock vigente suficiente ANTES de descontar
+    int disponibleNoVencido = 0;
+    for (int i = 0; i < lotesOrdenados.tamanio(); i++) {
+        Lote l = lotesOrdenados.obtener(i);
+        if (loteDisponible(l, med, hoy)) {
+            disponibleNoVencido += l.getCantidad();
+        }
+    }
+
+    if (disponibleNoVencido < cantidadSolicitada) {
+        throw new IllegalStateException("Stock insuficiente para '" + med
+                + "'. Solicitado: " + cantidadSolicitada
+                + ", Disponible vigente: " + disponibleNoVencido);
+    }
+
+    // 4. Crear el despacho y descontar lote por lote en orden FEFO
+    Despacho nuevoDespacho = new Despacho(servicioLimpio, med); // corregido: 2 parámetros
+    int restante = cantidadSolicitada;
+
+    for (int i = 0; i < lotesOrdenados.tamanio() && restante > 0; i++) {
+        Lote loteActual = lotesOrdenados.obtener(i);
+
+        if (loteDisponible(loteActual, med, hoy)) {
+            int aTomar = Math.min(loteActual.getCantidad(), restante);
+
+            loteActual.descontarUnidades(aTomar);
+            nuevoDespacho.agregarMovimiento(new Movimiento(loteActual, aTomar)); // corregido: usa el método de Despacho
+
+            restante -= aTomar; //cuántas unidades sacaste de este lote en esta vuelta del ciclo 
+        }
+    }
+
+    // 5. Asignar código consecutivo (D-001, D-002...) y encolar en pendientes
+    registrarDespacho(nuevoDespacho);
+
+    return nuevoDespacho;
+}
+
+// Un lote sirve si es del medicamento pedido, tiene unidades y no está vencido
+private boolean loteDisponible(Lote l, String medicamento, LocalDate hoy) {
+    return l.getMedicamento().equalsIgnoreCase(medicamento)
+            && l.getCantidad() > 0
+            && !l.getFechaVencimiento().isBefore(hoy);
+}
+    
+
+ 
+
+
+
+
+
+    // fin de parte de David santiago  
 
     // inicio metodos juan chicangana(persona 3)
 
@@ -82,5 +299,11 @@ public class ControladorFarmacia {
 
     }
 
-    // final juan chicangana
+    // final juan chicangana   
+    
+  
+
+  
+        
 }
+
