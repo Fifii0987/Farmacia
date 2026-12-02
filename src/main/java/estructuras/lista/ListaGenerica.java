@@ -119,4 +119,17 @@ public class ListaGenerica<T> {// guarda lotes o despachos( despachos en un hist
         return copia;
     }
 
+    public void imprimirLista() {
+
+        validarNoVacia();
+        Nodo<T> lector = head;
+
+        while (lector != null) {
+            
+            System.out.println(lector.getDato());
+            lector = lector.getSiguiente();
+
+        }
+    }
+
 }
