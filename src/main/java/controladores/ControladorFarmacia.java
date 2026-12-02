@@ -32,4 +32,15 @@ public class ControladorFarmacia {
             this.siguienteConsecutivo = 1;//si es 0 o negativo, lo corrijo a 1
         }
     }
+
+
+
+    //inicio metodos juan chicangana(persona 3)
+
+    public void registrarDespacho(Despacho despachoARegistrar){
+        despachoARegistrar.s
+
+    }
+
+    //final juan chicangana
 }

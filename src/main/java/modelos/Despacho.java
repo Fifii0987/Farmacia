@@ -9,8 +9,8 @@ public class Despacho {
     private ListaGenerica<Movimiento> movimientos;
     private boolean confirmado;
 
-    public Despacho(String codigo, String servicio, String medicamento) {
-        this.codigo = codigo;
+    public Despacho(String servicio, String medicamento) {
+        this.codigo = " ";
         this.servicio = servicio;
         this.medicamento = medicamento;
         this.movimientos = new ListaGenerica<>(); // vacía para poder usarla
@@ -65,5 +65,10 @@ public class Despacho {
                 ", medicamento='" + medicamento + '\'' +
                 ", confirmado=" + confirmado +
                 '}';
+    }
+
+    //setters
+    public void setCodigo(String codigo) {
+        this.codigo=codigo;
     }
 }
