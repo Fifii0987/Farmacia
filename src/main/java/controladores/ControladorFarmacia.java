@@ -11,6 +11,7 @@ import modelos.comparadores.ComparadorServicio;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import modelos.comparadores.ComparadorFEFO;
+import modelos.comparadores.ComparadorCantidad; 
 
 public class ControladorFarmacia {
     private ListaGenerica<Despacho> historial;
@@ -296,9 +297,72 @@ private boolean loteDisponible(Lote l, String medicamento, LocalDate hoy) {
 
     // final juan chicangana   
     
-  
+    //metodos persona 1
+    
+    public ListaGenerica<Lote> consultarStockBajo(int n){
 
-  
-        
+    if (n <= 0){
+        throw new IllegalArgumentException("El valor límite debe ser mayor a 0");//atrapar en menu y revisar si resultado.estaVacia() antes de llamar a resultado.imprimirLista()
+    }
+
+    ListaGenerica<Lote> resultado = new ListaGenerica<>();//creo una lista vacía para ir agregandolos
+    
+    for(int i = 0; i < lotes.tamanio(); i++){
+        Lote loteActual = lotes.obtener(i);
+        if(loteActual.getCantidad() < n){
+            resultado.insertarAlFinal(loteActual);
+        }
+    }
+    return resultado;
+    }
+
+    // se agrega un lote a la lista mientras su codigo no se repita
+    
+    public void registrarLote(Lote lote){
+
+        if(lote == null){
+            throw new IllegalArgumentException("el lote ingresado no contiene informacion");
+        }
+        for(int i = 0; i < lotes.tamanio(); i++){
+            Lote loteActual = lotes.obtener(i);
+            if(loteActual.getCodigo().equalsIgnoreCase(lote.getCodigo())){//equalIgnoreCase ignora mayusculas o minusculas
+                throw new IllegalArgumentException("ya existe un lote con este codigo: " + lote.getCodigo());
+            }
+        }
+        lotes.insertarAlFinal(lote);
+    }
+
+    public ListaGenerica<Lote> lotesMayorExistencia(){
+
+        if(lotes == null || lotes.tamanio() == 0){
+            throw new IllegalStateException("La lista de lotes se encuentra vacia");
+        }
+        ListaGenerica<Lote> lotesCopia = lotes.copiar();
+        Ordenamiento.ordenar(lotesCopia, new ComparadorCantidad());
+
+        return lotesCopia;
+    }
+    
+    //Dada una fecha de corte, elimina de la lista los lotes cuya fecha de vencimiento es estrictamente
+    //anterior a esa fecha y retorna cuántos retiró. Se debe eliminar mientras se recorre la lista sin saltarse elementos
+
+    public int retirarVencidos(LocalDate fechaCorte){
+
+        if(fechaCorte == null){
+            throw new IllegalArgumentException("fecha inválida");
+        }
+        int i = 0;
+        int retirados = 0;
+        while (i < lotes.tamanio()) {
+            Lote loteActual = lotes.obtener(i);
+            if (loteActual.getFechaVencimiento().isBefore(fechaCorte)) {
+                lotes.eliminar(i);
+                retirados++;
+            } else {
+                i++; // solo avanzamos cuando el lote NO se eliminó
+            }
+        }
+        return retirados;
+    }
 }
 
