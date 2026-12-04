@@ -17,10 +17,11 @@ public class MenuPrincipal {
     }
 
     private int leerEntero(String mensaje) {
-        while (true) {//ciclo infinito hasta que el usuario escriba un número entero válido
+        while (true) {// ciclo infinito hasta que el usuario escriba un número entero válido
             System.out.println(mensaje);
             try {
-                return Integer.parseInt(scanner.nextLine().trim()); // lo que lo saca del ciclo. trim le quita los espacios a la netrade del usuario
+                return Integer.parseInt(scanner.nextLine().trim()); // lo que lo saca del ciclo. trim le quita los
+                                                                    // espacios a la netrade del usuario
             } catch (NumberFormatException e) {
                 System.out.println("Error: debe escribir un número entero.");
             }
@@ -38,7 +39,7 @@ public class MenuPrincipal {
         }
     }
 
-    private LocalDate leerFecha(String mensaje) {//finciona parecido al leerEntero, pero para fechas 
+    private LocalDate leerFecha(String mensaje) {// finciona parecido al leerEntero, pero para fechas
         while (true) {
             System.out.println(mensaje + " (aaaa-mm-dd): ");
             try {
@@ -69,7 +70,49 @@ public class MenuPrincipal {
             System.out.println("Error: opción fuera de rango.");
             opcion = leerEntero("Opción: ");
         }
-        return servicios[opcion - 1];
+        return servicios[opcion - 1]; // retorna el servicio seleccionado por el usuario como string
     }
+
+    private String leerMedicamento() {// para que el usuario seleccione un medicamento de la lista de medicamentos
+                                      // disponibles en el sistema
+        ListaGenerica<String> medicamentos = controlador.obtenerMedicamentos();
+
+        if (medicamentos.estaVacia()) {
+            throw new IllegalStateException("Error: no hay lotes registrados, no hay medicamentos para elegir.");
+        }
+
+        int opcion = 0;
+        while (opcion < 1 || opcion > medicamentos.tamanio()) {
+            System.out.println("Seleccione el medicamento:");
+            for (int i = 0; i < medicamentos.tamanio(); i++) {
+                System.out.println((i + 1) + ". " + medicamentos.obtener(i));
+            }
+            opcion = leerEntero("Opción: ");
+            if (opcion < 1 || opcion > medicamentos.tamanio()) {
+                System.out.println("Error: opción fuera de rango.");
+            }
+        }
+
+        return medicamentos.obtener(opcion - 1);
+    }
+
+    private void mostrarMenu() {
+        System.out.println();
+        System.out.println("===== FARMACIA HOSPITALARIA =====");
+        System.out.println("1.  Registrar lote");
+        System.out.println("2.  Consultar existencias de un medicamento");
+        System.out.println("3.  Consultar stock bajo");
+        System.out.println("4.  Retirar lotes vencidos");
+        System.out.println("5.  Reporte FEFO");
+        System.out.println("6.  Inventario alfabético");
+        System.out.println("7.  Lotes con mayor existencia");
+        System.out.println("8.  Armar despacho");
+        System.out.println("9.  Consultar despacho a salir");
+        System.out.println("10. Confirmar despacho");
+        System.out.println("11. Anular despacho");
+        System.out.println("12. Reporte de despachos confirmados");
+        System.out.println("0.  Salir");
+    }
+    // final chicangana
 
 }
