@@ -107,7 +107,10 @@ public class MenuPrincipal {
     }
 
     private void consultarDespachoAlSalir() {
-        controlador.contarDespachosPendientes();
+    System.out.println();
+    System.out.println("===== DESPACHO A SALIR =====");
+    controlador.consultarDespachoAlSalir();
+    System.out.println("Despachos en espera: " + controlador.contarDespachosPendientes());
     }
 
     private void confirmarDespacho() {
