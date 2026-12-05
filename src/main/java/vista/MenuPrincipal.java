@@ -94,7 +94,36 @@ public class MenuPrincipal {
         }
 
         return medicamentos.obtener(opcion - 1);
+    }  
+       // inicio (David Santiago)
+
+    private void armarDespacho() {
+        String servicio = leerServicio();
+        String medicamento = leerMedicamento();
+        int cantidad = leerCantidad();
+
+        Despacho d = controlador.armarDespacho(servicio, medicamento, cantidad);
+        System.out.println("Despacho " + d.getCodigo() + " armado y en espera de confirmación.");
     }
+
+    private void consultarDespachoAlSalir() {
+        controlador.contarDespachosPendientes();
+    }
+
+    private void confirmarDespacho() {
+        controlador.confirmarDespacho();
+        System.out.println("Despacho confirmado y registrado en el historial.");
+    }
+
+    private void anularDespacho() {
+        controlador.anularDespacho();
+        System.out.println("Despacho anulado. Las unidades volvieron a sus lotes.");
+    }
+
+    private void mostrarReporteDespachosConfirmados() {
+        controlador.mostrarReporteDespachosConfirmados();
+    }
+  // fin de david santiago
 
     private void mostrarMenu() {
         System.out.println();
