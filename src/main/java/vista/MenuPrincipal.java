@@ -326,6 +326,8 @@ public class MenuPrincipal {
         // Paso 16: reporte de despachos confirmados (esperado: D-003, D-001)
         // Paso 20: ordenar una lista vacía (debe mostrar error)
 
+
+
         // ================== PERSONA 3 ==================
         // Paso 7: despachar 70 de Acetaminofén 500 mg a Pediatría (D-001)
         // Paso 8: despachar 30 de Amoxicilina 500 mg a UCI (D-002)
@@ -334,6 +336,7 @@ public class MenuPrincipal {
         // Paso 11: despachar 10 de Losartán 50 mg a UCI con fecha 2026-12-01 (debe
         // rechazarse)
         // Paso 12: consultar el despacho a salir (esperado: D-001, 3 en cola)
+
 
     }
 }
