@@ -232,20 +232,26 @@ public class MenuPrincipal {
         }
     }
 
-    private void opcionConsultarStockBajo() {
-        System.out.println("\n---------STOCK BAJO---------\n");
-        int n = leerEntero("Ingrese el limite minimo de unidades: ");
-        try {
-            ListaGenerica<Lote> resultado = controlador.consultarStockBajo(n);
-            if (resultado.estaVacia() == false) {
-                resultado.imprimirLista();
-            } else {
-                System.out.println("No hay lotes bajo ese limite");
+      private void opcionConsultarStockBajo() { //imprimir con un ciclo en el menú 
+    System.out.println("\n---------STOCK BAJO---------\n");
+    int n = leerEntero("Ingrese el limite minimo de unidades: ");
+    try {
+        ListaGenerica<Lote> resultado = controlador.consultarStockBajo(n);
+        if (!resultado.estaVacia()) {
+            for (int i = 0; i < resultado.tamanio(); i++) {
+                Lote l = resultado.obtener(i);
+                System.out.println((i + 1) + ". " + l.getMedicamento()
+                        + " | Código: " + l.getCodigo()
+                        + " | Unidades: " + l.getCantidad()
+                        + " | Vence: " + l.getFechaVencimiento());
             }
-        } catch (IllegalArgumentException e) {
-            System.out.println("Error: " + e.getMessage());
+        } else {
+            System.out.println("No hay lotes bajo ese limite");
         }
+    } catch (IllegalArgumentException e) {
+        System.out.println("Error: " + e.getMessage());
     }
+}
 
     private void opcionRetirarVencidos() {
         System.out.println("\n---------RETIRACION DE VENCIDOS---------\n");
@@ -268,15 +274,23 @@ public class MenuPrincipal {
         }
     }
 
-    private void opcionInventarioAlfabetico() {
-        System.out.println("\n---------INVENTARIO ALFABETICO---------\n");
-        try {
-            ListaGenerica<Lote> lotes = controlador.consultarInventarioAlfabetico();
-            lotes.imprimirLista();
-        } catch (IllegalStateException e) {
-            System.out.println("Error: " + e.getMessage());
+    private void opcionInventarioAlfabetico() { //imprimir con un ciclo en el menú
+    System.out.println("\n---------INVENTARIO ALFABETICO---------\n");
+    try {
+        ListaGenerica<Lote> lotesOrdenados = controlador.consultarInventarioAlfabetico();
+
+        for (int i = 0; i < lotesOrdenados.tamanio(); i++) {
+            Lote l = lotesOrdenados.obtener(i);
+            System.out.println((i + 1) + ". " + l.getMedicamento()
+                    + " | Código: " + l.getCodigo()
+                    + " | Unidades: " + l.getCantidad()
+                    + " | Vence: " + l.getFechaVencimiento());
         }
+    } catch (IllegalStateException e) {
+        System.out.println("Error: " + e.getMessage());
     }
+}
+  
 
     private void opcionLotesMayorExistencia() {
         System.out.println("\n---------LOTES CON MAYOR EXISTENCIA---------\n");
