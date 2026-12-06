@@ -167,7 +167,7 @@ public class ControladorFarmacia {
         return pendientes.tamanio();
     }
 
-    public Despacho armarDespacho(String servicio, String medicamento, int cantidadSolicitada) {
+    public Despacho armarDespacho(String servicio, String medicamento, int cantidadSolicitada, LocalDate fechaDespacho) {
 
         // 1. Validaciones
         if (servicio == null) {
@@ -182,12 +182,13 @@ public class ControladorFarmacia {
         if (lotes == null) {
             throw new IllegalStateException("No hay lotes disponibles en el inventario.");
         }
+        if(fechaDespacho == null){
+            throw new IllegalStateException("La fecha del despacho es obligatoria.");
+        }
 
         String servicioLimpio = servicio.trim();
         String med = medicamento.trim();// trim() elimina los espacios en blanco al inicio y al final de un texto. Lo
                                         // uso por dos razones:
-        LocalDate hoy = LocalDate.now();// LocalDate.now() devuelve la fecha actual del sistema (año, mes y día, sin
-                                        // hora). Lo guardo en la variable hoy
 
         // 2. Copia ordenada bajo criterio FEFO (primero en vencer, primero en salir)
         ListaGenerica<Lote> lotesOrdenados = lotes.copiar();
@@ -197,7 +198,7 @@ public class ControladorFarmacia {
         int disponibleNoVencido = 0;
         for (int i = 0; i < lotesOrdenados.tamanio(); i++) {
             Lote l = lotesOrdenados.obtener(i);
-            if (loteDisponible(l, med, hoy)) {
+            if (loteDisponible(l, med, fechaDespacho)) {
                 disponibleNoVencido += l.getCantidad();
             }
         }
@@ -215,7 +216,7 @@ public class ControladorFarmacia {
         for (int i = 0; i < lotesOrdenados.tamanio() && restante > 0; i++) {
             Lote loteActual = lotesOrdenados.obtener(i);
 
-            if (loteDisponible(loteActual, med, hoy)) {
+            if (loteDisponible(loteActual, med, fechaDespacho)) {
                 int aTomar = Math.min(loteActual.getCantidad(), restante);
 
                 loteActual.descontarUnidades(aTomar);

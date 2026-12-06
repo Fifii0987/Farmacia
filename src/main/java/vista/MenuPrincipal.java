@@ -179,8 +179,9 @@ public class MenuPrincipal {
         String servicio = leerServicio();
         String medicamento = leerMedicamento();
         int cantidad = leerCantidad();
+        LocalDate fechaD = leerFecha("Fecha del despacho");
 
-        Despacho d = controlador.armarDespacho(servicio, medicamento, cantidad);
+        Despacho d = controlador.armarDespacho(servicio, medicamento, cantidad, fechaD);
         System.out.println("Despacho " + d.getCodigo() + " armado y en espera de confirmación.");
     }
 
