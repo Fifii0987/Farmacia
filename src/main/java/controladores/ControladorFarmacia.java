@@ -12,6 +12,7 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import modelos.comparadores.ComparadorFEFO;
 import modelos.comparadores.ComparadorCantidad;
+import modelos.comparadores.ComparadorAlfabetico;
 
 public class ControladorFarmacia {
     private ListaGenerica<Despacho> historial;
@@ -45,7 +46,7 @@ public class ControladorFarmacia {
 
     // inicio metodos David Santiago (PERSONA 2 )
 
-    public static void generarReporteFEFO(ListaGenerica<Lote> lotes) {
+    public void generarReporteFEFO(){
 
         if (lotes == null || lotes.tamanio() == 0) {
             throw new IllegalStateException("No se puede generar el reporte porque no existen lotes registrados.");
@@ -149,28 +150,14 @@ public class ControladorFarmacia {
      * y ese método te permite leer de qué medicamento es cada lote
      */
 
-    public void consultarInventario() {
+    public ListaGenerica<Lote> consultarInventarioAlfabetico() {
         if (lotes == null || lotes.tamanio() == 0) {
-            System.out.println("El inventario está vacío. No hay lotes registrados.");
-            return;
+            throw new IllegalStateException("La lista de lotes se encuentra vacia");
         }
+        ListaGenerica<Lote> lotesCopia = lotes.copiar();
+        Ordenamiento.ordenar(lotesCopia, new ComparadorAlfabetico());
 
-        int totalGeneral = 0;
-        System.out.println("========================================");
-        System.out.println("         INVENTARIO DE FARMACIA         ");
-        System.out.println("========================================");
-
-        for (int i = 0; i < lotes.tamanio(); i++) {
-            Lote l = lotes.obtener(i);
-            totalGeneral += l.getCantidad();
-            System.out.println((i + 1) + ". Código: " + l.getCodigo()
-                    + " | Medicamento: " + l.getMedicamento()
-                    + " | Unidades: " + l.getCantidad()
-                    + " | Vencimiento: " + l.getFechaVencimiento());
-        }
-
-        System.out.println("----------------------------------------");
-        System.out.println("Total de lotes: " + lotes.tamanio() + " | Total unidades: " + totalGeneral);
+        return lotesCopia;
     }
 
     public int contarDespachosPendientes() {
