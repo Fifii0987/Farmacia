@@ -29,7 +29,7 @@ public class ColaGenerica<T> {
 
     public T eliminar(){//ya no es void porq necesitaremos retornar ese eliminado para guardarlo en historial
         if(estaVacia()){
-            throw new IllegalStateException("Error: No se puede eliminar, la cola está vacía.");
+            throw new IllegalStateException("Error, la cola está vacía.");
         }
         T datoEliminado = primero.getDato(); //guardo el elemento a eliminar
         primero = primero.getSiguiente();    //el segundo elemento pasa a ser el nuevo primero
