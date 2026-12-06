@@ -1,0 +1,116 @@
+# ===== PASO 1: registrar L01 a L05 y otro L03 =====
+1
+L01
+Acetaminofén 500 mg
+200
+2027-03-31
+1
+L02
+Amoxicilina 500 mg
+80
+2026-12-15
+1
+L03
+Acetaminofén 500 mg
+50
+2026-12-31
+1
+L04
+Ibuprofeno 400 mg
+15
+2027-06-30
+1
+L05
+Losartán 50 mg
+120
+2026-11-30
+1
+L03
+Acetaminofén 500 mg
+50
+2026-12-31
+
+# ===== PASO 2: existencias de Acetaminofén =====
+2
+1
+
+# ===== PASO 3: stock bajo con n = 20 =====
+3
+20
+
+# ===== PASO 4: reporte FEFO =====
+5
+
+# ===== PASO 5: inventario alfabético =====
+6
+
+# ===== PASO 6: lotes con mayor existencia =====
+7
+
+# ===== PASO 7: despachar 70 de Acetaminofén a Pediatría =====
+8
+2
+1
+70
+2026-11-01
+
+# ===== PASO 8: despachar 30 de Amoxicilina a UCI =====
+8
+4
+2
+30
+2026-11-01
+
+# ===== PASO 9: despachar 300 de Acetaminofén a Urgencias =====
+8
+1
+1
+300
+2026-11-01
+
+# ===== PASO 10: despachar 20 de Losartán a Cuidados intermedios =====
+8
+3
+4
+20
+2026-11-01
+
+# ===== PASO 11: despachar 10 de Losartán a UCI con fecha 2026-12-01 =====
+8
+4
+4
+10
+2026-12-01
+
+# ===== PASO 12: consultar el despacho a salir =====
+9
+
+# ===== PASO 13: confirmar despacho =====
+10
+
+# ===== PASO 14: anular despacho =====
+11
+
+# ===== PASO 15: confirmar despacho =====
+10
+
+# ===== PASO 16: reporte de despachos confirmados =====
+12
+
+# ===== PASO 17: retirar vencidos con corte 2026-12-20 =====
+4
+2026-12-20
+
+# ===== PASO 18: existencias de Acetaminofén =====
+2
+1
+
+# ===== PASO 19: consultar, confirmar y anular con la cola vacía =====
+9
+10
+11
+
+# ===== SALIR (antes del paso 20) =====
+0
+
+# ===== PASO 20: ordenar una lista vacía (volver a ejecutar, todo vacío) =====
