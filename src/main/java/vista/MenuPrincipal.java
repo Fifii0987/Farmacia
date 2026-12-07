@@ -306,38 +306,6 @@ public class MenuPrincipal {
 
     public void pruebaMenu() {
 
-        // ================== PERSONA 1 ==================
-        // Paso 1: registrar L01 a L05 y luego otro L03 (el segundo debe rechazarse)
-        // Paso 2: existencias de Acetaminofén 500 mg (esperado: 250)
-        // Paso 3: stock bajo con n = 20 (esperado: L04)
-        // Paso 14: anular despacho (D-002 se anula, L02 vuelve a 80, al frente D-003, 1
-        // en cola)
-        // Paso 17: retirar vencidos con corte 2026-12-20 (esperado: retira 2, L05 y
-        // L02)
-        // Paso 18: existencias de Acetaminofén 500 mg (esperado: 180)
-        // Paso 19: consultar, confirmar y anular con la cola vacía (deben mostrar
-        // error)
-
-        // ================== PERSONA 2 ==================
-        // Paso 4: reporte FEFO (esperado: L05, L02, L03, L01, L04)
-        // Paso 5: inventario alfabético (esperado: L01, L03, L02, L04, L05)
-        // Paso 6: lotes con mayor existencia (esperado: L01, L05, L02, L03, L04)
-        // Paso 13: confirmar despacho (D-001 al historial, al frente D-002, 2 en cola)
-        // Paso 15: confirmar despacho (D-003 al historial, cola vacía)
-        // Paso 16: reporte de despachos confirmados (esperado: D-003, D-001)
-        // Paso 20: ordenar una lista vacía (debe mostrar error)
-
-
-
-        // ================== PERSONA 3 ==================
-        // Paso 7: despachar 70 de Acetaminofén 500 mg a Pediatría (D-001)
-        // Paso 8: despachar 30 de Amoxicilina 500 mg a UCI (D-002)
-        // Paso 9: despachar 300 de Acetaminofén 500 mg a Urgencias (debe rechazarse)
-        // Paso 10: despachar 20 de Losartán 50 mg a Cuidados intermedios (D-003)
-        // Paso 11: despachar 10 de Losartán 50 mg a UCI con fecha 2026-12-01 (debe
-        // rechazarse)
-        // Paso 12: consultar el despacho a salir (esperado: D-001, 3 en cola)
-
 
     }
 }

@@ -102,13 +102,8 @@ public class ListaGenerica<T> {// guarda lotes o despachos( despachos en un hist
         return obtenerNodo(indice).getDato();
     }
 
-    // remplazar
-    public void reemplazar(int indice, T dato) {// cambia el dato de esa posición (lo usa el ordenamiento)
-        obtenerNodo(indice).setDato(dato);
-    }
-
     // retornar copia(para los reportes generados)
-    public ListaGenerica<T> copiar() {// nodos nuevos, pero los mismos objetos (no copia los Lote) PARA LOS REPORTES
+    public ListaGenerica<T> copiar() {// nodos nuevos, PARA LOS REPORTES
                                       // ORDENADOS
         ListaGenerica<T> copia = new ListaGenerica<>();
         Nodo<T> actual = head;

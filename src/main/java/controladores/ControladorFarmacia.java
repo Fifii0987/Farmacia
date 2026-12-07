@@ -15,10 +15,11 @@ import modelos.comparadores.ComparadorCantidad;
 import modelos.comparadores.ComparadorAlfabetico;
 
 public class ControladorFarmacia {
+    //para los reportes se utiliza una copia
     private ListaGenerica<Despacho> historial;
     private ListaGenerica<Lote> lotes;
     private ColaGenerica<Despacho> pendientes;
-    private int siguienteConsecutivo;
+    private int siguienteConsecutivo;//para dar los codigos de los despachos (D-001, D-002, D-003...)
 
     public ControladorFarmacia() {// constructor por defecto;
         this.historial = new ListaGenerica<>();
@@ -100,7 +101,7 @@ public class ControladorFarmacia {
      */
     private static String describirVencimiento(long dias) {
         if (dias < 0) {
-            long pasados = Math.abs(dias);
+            long pasados = Math.abs(dias);// 
             return pasados == 1 ? "vencio ayer" : "vencio hace " + pasados + " dias";
         } else if (dias == 0) {
             return "vence hoy";
@@ -196,7 +197,7 @@ public class ControladorFarmacia {
 
         // 3. Verificar stock vigente suficiente ANTES de descontar
         int disponibleNoVencido = 0;
-        for (int i = 0; i < lotesOrdenados.tamanio(); i++) {
+        for (int i = 0; i < lotesOrdenados.tamanio(); i++) {//recorre los lotes verifica si hay stok de ese med
             Lote l = lotesOrdenados.obtener(i);
             if (loteDisponible(l, med, fechaDespacho)) {
                 disponibleNoVencido += l.getCantidad();
@@ -217,7 +218,7 @@ public class ControladorFarmacia {
             Lote loteActual = lotesOrdenados.obtener(i);
 
             if (loteDisponible(loteActual, med, fechaDespacho)) {
-                int aTomar = Math.min(loteActual.getCantidad(), restante);
+                int aTomar = Math.min(loteActual.getCantidad(), restante);//math.min() devuelve el menor de los dos valores, en este caso la cantidad que se puede tomar del lote actual
 
                 loteActual.descontarUnidades(aTomar);
                 nuevoDespacho.agregarMovimiento(new Movimiento(loteActual, aTomar)); // corregido: usa el método de
@@ -244,15 +245,15 @@ public class ControladorFarmacia {
 
     // inicio metodos juan chicangana(persona 3)
 
-    public void registrarDespacho(Despacho despachoARegistrar) {
+    public void registrarDespacho(Despacho despachoARegistrar) {//recibo despacho y le asigno un codigo consecutivo y lo encolo en pendientes
 
-        String codigo = String.format("D-%03d", siguienteConsecutivo);
+        String codigo = String.format("D-%03d", siguienteConsecutivo);// una forma de generar el código consecutivo con ceros a la izquierda
         despachoARegistrar.setCodigo(codigo);
         this.siguienteConsecutivo++;
         pendientes.insertar(despachoARegistrar);
     }
 
-    public void consultarDespachoAlSalir() {
+    public void consultarDespachoAlSalir() {//muestra el despacho que está al frente de la cola de pendientes, sin eliminarlo
         Despacho despacho = pendientes.verFrente();
         System.out.println(despacho.toString());
         System.out.println("La cantidad de despachos en espera es:" + pendientes.tamanio());
@@ -286,20 +287,20 @@ public class ControladorFarmacia {
 
     }
 
-    public ListaGenerica<String> obtenerMedicamentos() {// devuelve la lista de los medicamentos 
+    public ListaGenerica<String> obtenerMedicamentos() {// devuelve la lista de los medicamentos para mostrar en el menu 
         ListaGenerica<String> nombres = new ListaGenerica<>();
 
-        for (int i = 0; i < lotes.tamanio(); i++) {
+        for (int i = 0; i < lotes.tamanio(); i++) {// este for recrorre la lista de lotes
             String nombre = lotes.obtener(i).getMedicamento();
 
             boolean repetido = false;
-            for (int j = 0; j < nombres.tamanio(); j++) {
+            for (int j = 0; j < nombres.tamanio(); j++) {// este forr recorre la lista de nombres para ver si ya existe el medicamento que estoy revisando
                 if (nombres.obtener(j).equals(nombre)) {
                     repetido = true;
                 }
             }
 
-            if (!repetido) {
+            if (!repetido) {// si no está repetido, lo agrego a la lista de nombres
                 nombres.insertarAlFinal(nombre);
             }
         }
