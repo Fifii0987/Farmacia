@@ -74,7 +74,7 @@ public class MenuPrincipal {
         this.controlador = new ControladorFarmacia();
     }
 
-    private int leerEntero(String mensaje) {
+    private int leerEntero(String mensaje) {// si el usuario escribe algo que no es un entero, le avisa y vuelve a pedirlo
         while (true) {// ciclo infinito hasta que el usuario escriba un número entero válido
             System.out.println(mensaje);
             try {
@@ -108,7 +108,7 @@ public class MenuPrincipal {
         }
     }
 
-    private int leerCantidad() {
+    private int leerCantidad() {// para que el usuario ingrese la cantidad de unidades a despachar, debe ser mayor que 0
         int cantidad = leerEntero("Cantidad de unidades: ");
         while (cantidad <= 0) {
             System.out.println("Error: la cantidad debe ser mayor que 0.");
@@ -117,7 +117,7 @@ public class MenuPrincipal {
         return cantidad;
     }
 
-    private String leerServicio() {
+    private String leerServicio() {// para seleccionar uno de los servicios quemados, no se escribe el nombre, sino que se selecciona de una lista
         String[] servicios = { "Urgencias", "Pediatría", "Cuidados intermedios", "UCI" };
         System.out.println("Seleccione el servicio:");
         for (int i = 0; i < servicios.length; i++) {
