@@ -18,7 +18,7 @@ public class ComparadorCantidad implements Comparator<Lote> {
     @Override
     public int compare(Lote lote1, Lote lote2) {
         // en la comparacion va primero lote2 y despues lote1 por el orden decendente eso solo es
-        //en la comparacion de cantidades
+        //en la comparacion de cantidades van de mayor a menor, si fuera ascendente seria lote1 y lote2
         int resultado = Integer.compare(lote2.getCantidad(), lote1.getCantidad());
 
         if (resultado==0){

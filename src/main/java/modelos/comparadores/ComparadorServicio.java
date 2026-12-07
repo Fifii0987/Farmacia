@@ -17,7 +17,7 @@ public class ComparadorServicio implements Comparator<Despacho> {
     @Override
     public int compare(Despacho despacho1,  Despacho despacho2) {
 
-
+        // se ordena de tipo alfabetico 
         int resultado = despacho1.getServicio().compareTo(despacho2.getServicio());
 
         if (resultado==0){

@@ -15,7 +15,7 @@ import modelos.comparadores.ComparadorCantidad;
 import modelos.comparadores.ComparadorAlfabetico;
 
 public class ControladorFarmacia {
-    //para los reportes se utiliza una copia
+    //estas son las originlaes, para los reportes se utiliza una copia
     private ListaGenerica<Despacho> historial;
     private ListaGenerica<Lote> lotes;
     private ColaGenerica<Despacho> pendientes;
@@ -36,7 +36,7 @@ public class ControladorFarmacia {
         } else {
             this.historial = new ListaGenerica<>();// si me pasaron null, entonces creo una vacía
         }
-        this.lotes = (lotes != null) ? lotes : new ListaGenerica<>();// es lo mismo de la linea 22-26
+        this.lotes = (lotes != null) ? lotes : new ListaGenerica<>();// es lo mismo de la linea 22-26, se usa el operador ternario para acortar el codigo
         this.pendientes = (pendientes != null) ? pendientes : new ColaGenerica<>();
         if (siguienteConsecutivo > 0) {
             this.siguienteConsecutivo = siguienteConsecutivo;// si es 1 o mayor, pasa
@@ -203,7 +203,7 @@ public class ControladorFarmacia {
                 disponibleNoVencido += l.getCantidad();
             }
         }
-
+        // si no hay suficiente stock vigente para todo, lanza excepción y no hace nada
         if (disponibleNoVencido < cantidadSolicitada) {
             throw new IllegalStateException("Stock insuficiente para '" + med
                     + "'. Solicitado: " + cantidadSolicitada
@@ -320,7 +320,7 @@ public class ControladorFarmacia {
                                                                                      // resultado.imprimirLista()
         }
 
-        ListaGenerica<Lote> resultado = new ListaGenerica<>();// creo una lista vacía para ir agregandolos
+        ListaGenerica<Lote> resultado = new ListaGenerica<>();// creo una lista vacía para ir agregando los lotes que cumplan la condición de stock bajo
 
         for (int i = 0; i < lotes.tamanio(); i++) {
             Lote loteActual = lotes.obtener(i);
@@ -364,12 +364,12 @@ public class ControladorFarmacia {
     // anterior a esa fecha y retorna cuántos retiró. Se debe eliminar mientras se
     // recorre la lista sin saltarse elementos
 
-    public int retirarVencidos(LocalDate fechaCorte) {
+    public int retirarVencidos(LocalDate fechaCorte) {//retorna la cantidad de lotes retirados, y elimina los vencidos de la lista de lotes
 
         if (fechaCorte == null) {
             throw new IllegalArgumentException("fecha inválida");
         }
-        int i = 0;
+        int i = 0; // me sirve para recorrer la lista de lotes, y solo se incrementa si no se elimina un lote, para no saltarse elementos
         int retirados = 0;
         while (i < lotes.tamanio()) {
             Lote loteActual = lotes.obtener(i);
